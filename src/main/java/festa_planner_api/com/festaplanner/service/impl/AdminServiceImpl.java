@@ -32,7 +32,12 @@ public Admin save(Admin admin) {
 
 @Override
 public Admin update(Long id, Admin admin) {
-    admin.setId(id);
+
+    Admin adminExistente = repository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Admin não encontrado"));
+
+    admin.setId(adminExistente.getId());
+
     return repository.save(admin);
 }
 

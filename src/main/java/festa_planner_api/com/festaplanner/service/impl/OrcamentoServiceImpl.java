@@ -34,7 +34,12 @@ public class OrcamentoServiceImpl implements OrcamentoService {
 
     @Override
     public Orcamento update(Long id, Orcamento orcamento) {
-        orcamento.setId(id);
+
+        Orcamento orcamentoExistente = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Orçamento não encontrado"));
+
+        orcamento.setId(orcamentoExistente.getId());
+
         return repository.save(orcamento);
     }
 

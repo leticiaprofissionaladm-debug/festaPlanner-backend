@@ -3,6 +3,7 @@ package festa_planner_api.com.festaplanner.service.impl;
 import festa_planner_api.com.festaplanner.model.Catalogo;
 import festa_planner_api.com.festaplanner.repository.CatalogoRepository;
 import festa_planner_api.com.festaplanner.service.CatalogoService;
+
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -24,7 +25,7 @@ public class CatalogoServiceImpl implements CatalogoService {
     @Override
     public Catalogo findById(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Catálogo não encontrado"));
+                .orElseThrow(() -> new RuntimeException("Item do catálogo não encontrado."));
     }
 
     @Override
@@ -34,7 +35,12 @@ public class CatalogoServiceImpl implements CatalogoService {
 
     @Override
     public Catalogo update(Long id, Catalogo catalogo) {
-        catalogo.setId(id);
+
+        Catalogo catalogoExistente = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Item do catálogo não encontrado."));
+
+        catalogo.setId(catalogoExistente.getId());
+
         return repository.save(catalogo);
     }
 

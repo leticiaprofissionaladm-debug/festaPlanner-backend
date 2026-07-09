@@ -24,7 +24,8 @@ public class PedidoServiceImpl implements PedidoService {
 
     @Override
     public Pedido findById(Long id) {
-        return repository.findById(id).orElse(null);
+        return repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Pedido não encontrado."));
     }
 
     @Override
@@ -34,7 +35,12 @@ public class PedidoServiceImpl implements PedidoService {
 
     @Override
     public Pedido update(Long id, Pedido pedido) {
-        pedido.setId(id);
+
+        Pedido pedidoExistente = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Pedido não encontrado."));
+
+        pedido.setId(pedidoExistente.getId());
+
         return repository.save(pedido);
     }
 
