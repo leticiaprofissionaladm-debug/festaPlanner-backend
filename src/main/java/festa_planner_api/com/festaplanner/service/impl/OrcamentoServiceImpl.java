@@ -15,7 +15,10 @@ public class OrcamentoServiceImpl implements OrcamentoService {
     public OrcamentoServiceImpl(OrcamentoRepository repository) {
         this.repository = repository;
     }
-
+    @Override
+    public List<Orcamento> buscarPorEmail(String email) {
+        return repository.findByEmailCliente(email);
+    }
     @Override
     public List<Orcamento> findAll() {
         return repository.findAll();

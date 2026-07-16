@@ -19,6 +19,10 @@ public class OrcamentoController {
         this.service = service;
     }
 
+    @GetMapping("/cliente/{email}")
+    public ResponseEntity<List<Orcamento>> buscarPorEmail(@PathVariable String email) {
+        return ResponseEntity.ok(service.buscarPorEmail(email));
+    }
     @GetMapping
     public ResponseEntity<List<Orcamento>> findAll() {
         return ResponseEntity.ok(service.findAll());
